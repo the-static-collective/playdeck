@@ -1,0 +1,60 @@
+{
+  "schema": "static.teachme/v1",
+  "repository": "the-static-collective/playdeck",
+  "purpose": "Visual media composition and album continuity tools. Local dependencies and render resources required.",
+  "useme": "README.md",
+  "capabilities": [
+    {
+      "id": "deck.performance",
+      "summary": "Compose a folder of images and a track into a performance",
+      "inputs": [
+        "image-folder",
+        "audio-track",
+        "performance-id",
+        "output-directory"
+      ],
+      "outputs": [
+        "visual-performance",
+        "performance-receipt"
+      ],
+      "effects": [
+        "read-selected-media",
+        "write-local-output",
+        "local-render-process"
+      ],
+      "source": "packages/cli/bin/playdeck.mjs",
+      "state": "implemented"
+    },
+    {
+      "id": "deck.album",
+      "summary": "Run a persistent album deck across selected tracks",
+      "inputs": [
+        "image-folder",
+        "audio-tracks",
+        "album-id",
+        "output-directory"
+      ],
+      "outputs": [
+        "album-performances",
+        "performance-receipts"
+      ],
+      "effects": [
+        "read-selected-media",
+        "write-local-output",
+        "local-render-process"
+      ],
+      "source": "packages/album/bin/playdeck-album.mjs",
+      "state": "implemented"
+    }
+  ],
+  "neighbors": [
+    {
+      "repository": "the-static-collective/metaCARP",
+      "relation": "prospective visual performance composition"
+    },
+    {
+      "repository": "the-static-collective/CANNON",
+      "relation": "prospective discovery"
+    }
+  ]
+}
